@@ -1,0 +1,6 @@
+{
+  "name": "Margaret",
+  "description": "Browser-based elderly-care communication training simulator focused on respectful, person-centred care, consent, and dignity.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

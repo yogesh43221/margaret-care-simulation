@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-canvas: #f6f7f8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eff2f4;
+  --color-surface-warm: #faf9f6;
+  --color-border-hairline: #dde2e6;
+  --color-border-strong: #c5cdd4;
+
+  --color-ink: #18222b;
+  --color-ink-secondary: #465462;
+  --color-ink-muted: #606f7d;
+
+  --color-accent: #0f5e63;
+  --color-accent-hover: #0b4a4e;
+  --color-accent-soft: #e9f2f2;
+
+  --color-strong: #1e6b52;
+  --color-strong-soft: #edf5f1;
+
+  --color-developing: #2a5b84;
+  --color-developing-soft: #eef4f9;
+
+  --color-attention: #8c5310;
+  --color-attention-soft: #faf2e6;
+
+  --color-concern: #8f2a2a;
+  --color-concern-soft: #faeded;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  button,
+  a,
+  textarea,
+  input {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  header,
+  .print-hidden {
+    display: none !important;
+  }
+
+  .print-surface {
+    background: #ffffff !important;
+    border-color: #d1d5db !important;
+    box-shadow: none !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
